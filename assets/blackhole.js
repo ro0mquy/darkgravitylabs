@@ -37,6 +37,9 @@
     // camera 30 out, .15 rad above the disk
     vec3 ro=vec3(0,sin(.15),-cos(.15))*30.,fw=-ro/30.,rt=vec3(1,0,0),up=cross(fw,rt);
     vec3 rel=P-ro;float z=dot(rel,fw);vec2 b=vec2(dot(rel,rt),dot(rel,up))/z;
+    // gas pulled inside the disk's gap is seen where its light leaves the hole's pull: a grain beside the hole appears at
+    // r/sqrt(1-1/r), on or outside the shadow's edge, never inside it (the disk itself, from R0 out, keeps its place)
+    float r3=length(P);b*=mix(1.,inversesqrt(1.-1./max(r3,1.2)),smoothstep(3.3,2.3,r3));
     float dls=z-30.,th=.0866,bl=length(b);vec2 n=b/max(bl,1e-5),q=b;float vis=1.,mag=1.;
     if(dls>0.){float e2=4.5*dls/(30.*z),sq=sqrt(bl*bl+4.*e2);
       // no snapping onto the shadow's edge (grains piled up there as a bright seam): a grain whose bent image falls
@@ -73,10 +76,16 @@
   // levels (half the cost on many phone GPUs), R with the texture's own trilinear filter for the rim's in-between levels
   uniform sampler2D T,R,B,G;uniform float gain;uniform highp float asp,rs,gs;uniform vec3 gw;uniform highp vec4 go[3];
   vec3 aces(vec3 x){return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.);}
+  // the blurred light, read back as a smooth cubic B-spline (four filtered taps) instead of one bilinear tap: a bilinear
+  // read of a 1/8-size picture shows its texels as soft blocks wherever the glow is bright
+  vec4 bsp(highp vec2 u){highp vec2 sz=vec2(textureSize(B,0)),p=u*sz-.5,i=floor(p),f=p-i,f2=f*f,f3=f2*f;
+    highp vec2 w0=(1.-3.*f+3.*f2-f3)/6.,w1=(4.-6.*f2+3.*f3)/6.,w2=(1.+3.*f+3.*f2-3.*f3)/6.,w3=f3/6.,g0=w0+w1,g1=w2+w3,
+      h0=(i-.5+w1/g0)/sz,h1=(i+1.5+w3/g1)/sz;
+    return g0.y*(g0.x*texture(B,h0)+g1.x*texture(B,vec2(h1.x,h0.y)))+g1.y*(g0.x*texture(B,vec2(h0.x,h1.y))+g1.x*texture(B,h1));}
   // smooth value noise, four independent fields at once (one per channel of the noise texture): the hardware's
   // bilinear filter with the position inside the cell eased, so clumps are a few pixels across and round
   vec4 vn(highp vec2 p){highp vec2 i=floor(p),f=p-i;return texture(G,(i+f*f*(3.-2.*f)+.5)/256.);}
-  void main(){vec3 base=texelFetch(T,ivec2(gl_FragCoord.xy),0).rgb*gain,l1=textureLod(T,v,1.).rgb*gain,l2=textureLod(T,v,2.).rgb*gain;vec4 lo=texture(B,v);
+  void main(){vec3 base=texelFetch(T,ivec2(gl_FragCoord.xy),0).rgb*gain,l1=textureLod(T,v,1.).rgb*gain,l2=textureLod(T,v,2.).rgb*gain;vec4 lo=bsp(v);
     highp float dc=length((v-.5)*vec2(asp,1.));float out_=smoothstep(.92,1.25,dc/(rs*1.45));
     // mostly the slightly blurred image, so neighbouring trails melt into smooth bands, not fine lines; the level 1.5
     // read of the glow is the mean of levels 1 and 2

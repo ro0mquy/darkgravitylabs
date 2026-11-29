@@ -155,11 +155,15 @@
     gl.bindTexture(gl.TEXTURE_2D, noise); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, NB);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     el.prepend(cv); el.classList.add('bh-live');
-    let hdr, hfb, lo, lfb, W = 0, H = 0, D = 1, zoom = 1, raf = 0, vis = false, last = 0, cur = 0;
+    let hdr, hfb, lo, lfb, W = 0, H = 0, D = 1, zoom = 1, raf = 0, vis = false, last = 0, cur = 0, dead = false, DM = 1.5, tt = -1500, nf = 0;
+    // the GPU dropped the context (a driver reset, a phone reclaiming memory): every texture is gone and the canvas
+    // would stay black, so stop for good and give the footer its still picture back
+    const quit = () => { dead = true; vis = false; cancelAnimationFrame(raf); raf = 0; cv.remove(); el.classList.remove('bh-live'); };
+    cv.addEventListener('webglcontextlost', quit);
     const t0 = performance.now(), M = { x: 0, y: 0, in: false, hold: false, m: 0 };
     function size() {
       W = el.offsetWidth; H = el.offsetHeight; if (!W || !H) return false;
-      D = Math.min(1.5, devicePixelRatio || 1); cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+      D = Math.min(DM, devicePixelRatio || 1); cv.width = Math.round(W * D); cv.height = Math.round(H * D);
       zoom = Math.min(1.25, Math.max(.7, W / H / 2.4)) * .78;
       if (hdr) { gl.deleteTexture(hdr); gl.deleteFramebuffer(hfb); gl.deleteTexture(lo); gl.deleteFramebuffer(lfb); }
       // the light, in HDR, with mip levels 0 to 7 for the blurs (the deepest read is level 6.5)
@@ -206,7 +210,13 @@
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.bindSampler(0, null);
     }
     // 30 frames a second (Yannik asked for it for the film look), whatever the screen's refresh rate
-    const loop = now => { raf = vis ? requestAnimationFrame(loop) : 0; if (W && now - last > 30) frame(now); };
+    // A GPU that cannot keep up shows as frames arriving late. Every 2.5 s of drawing (after 1.5 s to warm up; gaps over
+    // a second, a hidden tab or the footer scrolled away, do not count), under 20 frames a second it draws at 2/3 the
+    // resolution, and once that would go under .6 pixels per CSS pixel it stops and leaves the still picture, so an
+    // old computer or phone keeps scrolling smoothly
+    const pace = now => { const d = now - last; if (!last || d > 1000) return; tt += d; nf++;
+      if (tt > 2500) { if (tt / nf > 50) { DM = Math.min(DM, devicePixelRatio || 1) / 1.5; if (DM < .6) return quit(); size(); } tt = nf = 0; } };
+    const loop = now => { raf = vis ? requestAnimationFrame(loop) : 0; if (W && now - last > 30) { pace(now); if (!dead) frame(now); } };
     const rel = e => { const r = el.getBoundingClientRect(); M.x = (e.clientX - r.left) / r.width - .5; M.y = .5 - (e.clientY - r.top) / r.height; };
     el.addEventListener('pointermove', e => { rel(e); M.in = true; });
     el.addEventListener('pointerleave', () => { M.in = false; M.hold = false; });
@@ -218,7 +228,7 @@
     // translucent, it glows through the whole page.
     let onScreen = false, revealed = false;
     const night = () => { const v = document.documentElement.dataset.v; return v === 'night' || (v !== 'ivory' && matchMedia('(prefers-color-scheme: dark)').matches); };
-    const wake = () => { vis = onScreen && (revealed || night()); if (vis && !raf && size()) raf = requestAnimationFrame(loop); };
+    const wake = () => { vis = !dead && onScreen && (revealed || night()); if (vis && !raf && size()) { last = 0; raf = requestAnimationFrame(loop); } };
     // a passive scroll check, not an IntersectionObserver on the page's end: a fast fling or a jump to the bottom
     // can carry the end from below the screen to above it between two frames, and an observer reports nothing then
     const main = document.querySelector('main'), foot = el.closest('footer');

@@ -43,7 +43,11 @@
       // into the shadow fades out, the more the further behind the hole it is, so nothing jumps where the disk
       // crosses from in front of the hole to behind it
       if(!lens){float qq=(bl+sq)*.5;q=n*qq;mag=clamp(qq/max(bl,1e-4),1.,7.);vis=mix(1.,smoothstep(th*.95,th*1.2,qq),smoothstep(0.,2.,dls));}
-      else{float qq=(sq-bl)*.5;q=-n*qq;mag=clamp(qq/max(bl,1e-4),1.,7.);vis=.75*smoothstep(th,th*1.35,qq);}}
+      // the bent image is as bright as the lens makes it (point-lens magnification, u = offset / Einstein radius):
+      // grains not far behind the hole's sides have a faint one, else they pile up as a bright horn where the lower
+      // ring meets the shadow
+      else{float qq=(sq-bl)*.5,u=max(bl,1e-5)/sqrt(e2);q=-n*qq;mag=clamp(qq/max(bl,1e-4),1.,7.);
+        vis=.75*smoothstep(th,th*1.35,qq)*min(1.,((u*u+2.)/(2.*u*sqrt(u*u+4.))-.5)*2.);}}
     else if(lens)vis=0.;
     gl_Position=vis==0.||z<2.?vec4(9,9,9,1):vec4(q.x*zoom/(.235*asp),q.y*zoom/.235,0,1);
     float hot=pow(2.6/max(r,2.6),.65);vec3 tg=normalize(vec3(-s.y,0,s.x));

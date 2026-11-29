@@ -13,57 +13,140 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%AA%90</text></svg>">
 <link rel="stylesheet" href="/assets/brand.css">
 <style>
-/* Homepage layout only. The shared look (fonts, colours, header, footer, light and dark) is
-   /assets/brand.css, a synced copy of the brand kit (see README.md). */
-/* Homepage layout, direction B "Night reel" (dark and light kits): a compact hero, then the ads as a
-   wrapping grid (Yannik 2026-10-28: gallery over carousel). Colours come from the kit only. */
-.hero { width: var(--wide); margin: var(--top) auto 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px 56px; align-items: end; }
-.hero h1 { font-size: clamp(2.1em, 4.2vw, 3.3em); font-weight: 650; letter-spacing: -0.03em; line-height: 1.03; margin-top: 12px; }
-.lede { font-size: 1.06em; line-height: 1.55; }
-.why { margin-top: 12px; font-size: 0.86em; color: var(--muted); }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.ads { width: var(--wide); margin: 30px auto 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
-.tile { position: relative; aspect-ratio: 9 / 16; display: block; overflow: hidden; border: 0; border-radius: var(--radius); background: var(--surface); box-shadow: var(--card-shadow); }
+/* Homepage layout, "Paper" (Yannik 2026-11-28, built in https://ampcode.com/threads/T-01a2226c-2360-775e-9785-5fa7c5d9bc6b):
+   a journal's title block, Plate I with the ads as numbered figures, one scroll scene that annotates an ad (the hook, the
+   body, the end), then the text in numbered sections. The shared look (type, colours, the black-hole bar and footer,
+   the figure plates) is /assets/brand.css, a synced copy of the brand kit (see README.md). Motion is CSS only, with
+   scroll-driven animations where the browser has them and nothing moving under reduced motion. */
+main { padding-bottom: 96px; }
+.wrap { width: var(--wide); margin: 0 auto; }
+.title { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px 64px; align-items: end; padding-top: 46px; }
+.title h1 { margin-top: 8px; font-size: clamp(2.3em, 4.6vw, 3.6em); line-height: 1.02; letter-spacing: -0.012em; }
+.by { display: flex; align-items: center; gap: 12px; margin-top: 18px; color: var(--fg); font-size: 1.05em; }
+.by img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; filter: grayscale(0.25); }
+/* the author block of a paper: the name, and under it the affiliation in italics */
+.by { line-height: 1.3; }
+.by img { width: 44px; height: 44px; }
+.by i { display: block; color: var(--muted); font-size: 0.92em; }
+/* balanced, so the last line never ends on one lonely word ("them.") */
+.lede { font-size: 1.08em; line-height: 1.5; text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.why { margin-top: 14px; font-size: 0.95em; color: var(--muted); }
+.plate { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(30px + var(--plate-pad)) calc(20px + 2 * var(--plate-pad)); margin-top: 40px; }
+.fig { margin: 0; min-width: 0; }
+.tile { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: var(--surface); box-shadow: var(--plate-shadow); transition: box-shadow 0.3s; }
+.fig:hover .tile { box-shadow: var(--plate-hover); }
 .tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-.tile:hover img { transform: scale(1.03); }
-.tile.video::before { content: ""; position: absolute; left: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%; background: rgba(10, 10, 11, 0.6); z-index: 1; }
-.tile.video::after { content: ""; position: absolute; left: 25px; bottom: 22px; border-style: solid; border-width: 7px 0 7px 10px; border-color: transparent transparent transparent #fff; z-index: 2; }
-.caption { width: var(--wide); margin: 14px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; font-size: 0.86em; color: var(--muted); }
-.caption a { font-family: var(--mono); font-size: 0.86em; text-transform: uppercase; letter-spacing: 0.12em; }
-.sec { width: var(--wide); margin: 72px auto 0; display: grid; grid-template-columns: 300px 1fr; gap: 16px 56px; border-top: var(--rule); padding-top: 26px; }
-.sec h2 { margin-top: 10px; font-size: 1.4em; }
-.sec > div { max-width: 680px; }
-.row { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--hairline); }
+.fig:hover img { transform: scale(1.035); }
+.tile.video::after { content: ""; position: absolute; left: 10px; bottom: 10px; width: 26px; height: 26px;
+  border: 1px solid rgba(28, 27, 25, 0.35); background: rgba(247, 245, 239, 0.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231c1b19' d='M4 2.5v11l9-5.5z'/%3E%3C/svg%3E") 55% 50% / 9px no-repeat; }
+.fig figcaption { padding-top: calc(12px + var(--plate-pad)); font-size: 1.04em; line-height: 1.32; color: var(--fg); }
+.fig figcaption i { font-style: normal; }
+.fig:hover figcaption i { color: var(--accent); }
+.platecap { margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px; color: var(--fg-soft); font-size: 1em; }
+.platecap a { font-variant-caps: all-small-caps; letter-spacing: 0.1em; font-size: 1.1em; }
+.orn { text-align: center; color: var(--accent); font-size: 1.5em; line-height: 1; margin: 64px 0 0; }
+/* numbered sections like a paper's: "II · Two ways to work with me" in small capitals, the text in one measure */
+.sec { display: grid; grid-template-columns: 260px minmax(0, 660px); gap: 14px 64px; margin-top: 48px; }
+.sec h2 { font-size: 1.2em; font-variant-caps: all-small-caps; letter-spacing: 0.12em; line-height: 1.3; color: var(--fg); }
+.sec h2 .n { display: block; color: var(--accent); font-size: 1.5em; letter-spacing: 0.04em; margin-bottom: 2px; }
+.row { padding: 14px 0; border-top: 1px solid var(--hairline); }
 .row:first-child { border-top: 0; padding-top: 0; }
-.stat { font-size: clamp(1.35em, 2.3vw, 1.75em); line-height: 1.3; font-weight: 600; color: var(--fg); }
-.stat-note { margin-top: 8px; font-family: var(--mono); font-size: 0.72em; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
-.quote { margin-top: 24px; padding: 22px 24px; border-radius: var(--radius); background: var(--surface); border-left: 2px solid var(--accent); }
-.quote p { color: var(--fg); font-size: 1.08em; }
-.quote .cite { margin-top: 10px; font-size: 0.86em; color: var(--muted); }
-.steps { list-style: none; counter-reset: s; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; padding: 11px 0; border-top: 1px solid var(--hairline); }
-.steps li:first-child { border-top: 0; padding-top: 0; }
-.steps li::before { content: counter(s, decimal-leading-zero); padding-top: 0.3em; font: 500 0.76rem/1.4 var(--mono); color: var(--accent); }
-.note { margin-top: 14px; color: var(--muted); }
-.sec ul { margin: 14px 0 0 1.1em; }
-.sec li::marker { color: var(--accent); }
-.sec ul li { margin-bottom: 7px; }
-.close { width: var(--wide); margin: 72px auto 0; padding: 32px; border-radius: var(--radius); background: radial-gradient(120% 140% at 85% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%), var(--surface); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 16px 40px; }
-.close h2 { font-size: clamp(1.5em, 2.6vw, 2em); letter-spacing: -0.02em; }
-.close p { margin-top: 8px; }
-.close .actions { margin-top: 0; }
+.row h3 { font-style: italic; font-size: 1.2em; margin-bottom: 4px; }
+.dropcap::first-letter { float: left; margin: 0.06em 0.1em 0 0; font-size: 3.55em; line-height: 0.82; color: var(--accent); }
+/* Section I: one ad pinned while three notes mark its hook, body and end; the bar under it lights the part each
+   note is about. Without scroll timelines the notes and the bar simply show. */
+.anat { grid-template-columns: 300px minmax(0, 620px); timeline-scope: --n1, --n2, --n3; }
+.anat h2 { margin-bottom: 18px; }
+.anat .sticky { position: sticky; top: 24px; align-self: start; }
+.anat .fig { width: min(100%, 300px); }
+/* the pinned ad moves through its own frames as the notes go by, one still per note (hook, body, ask); a click
+   plays the ad right here (Yannik 2026-11-28), over the stills */
+.anat .tile img.fr { position: absolute; inset: 0; opacity: 0; }
+.anat .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.anat .tile.playing::after { opacity: 0; }
+.tl { display: flex; gap: 3px; margin-top: 12px; width: min(100%, 300px); }
+.tl span { height: 3px; background: var(--accent); }
+.tl span:nth-child(1) { flex: 17; } .tl span:nth-child(2) { flex: 61; } .tl span:nth-child(3) { flex: 22; }
+.tlk { display: flex; justify-content: space-between; width: min(100%, 300px); margin-top: 4px; font-size: 0.85em; color: var(--muted); }
+.notes { padding: 4vh 0 22vh; }
+.note { min-height: 44vh; padding-top: 6px; }
+.note h3 { font-size: 1.25em; margin-bottom: 6px; }
+.note h3 .t { display: block; font-variant-caps: all-small-caps; letter-spacing: 0.1em; font-size: 0.8em; color: var(--accent); margin-bottom: 2px; }
+.note:nth-child(1) { view-timeline: --n1 block; } .note:nth-child(2) { view-timeline: --n2 block; } .note:nth-child(3) { view-timeline: --n3 block; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tl span, .note { animation: lit linear both; animation-range: cover 18% cover 82%; }
+    .tl span:nth-child(1), .note:nth-child(1) { animation-timeline: --n1; }
+    .tl span:nth-child(2), .note:nth-child(2) { animation-timeline: --n2; }
+    .tl span:nth-child(3), .note:nth-child(3) { animation-timeline: --n3; }
+    .anat .tile img.fr { animation: show linear both; }
+    .anat .tile img.fr2 { animation-timeline: --n2; animation-range: cover 38% cover 46%; }
+    .anat .tile img.fr3 { animation-timeline: --n3; animation-range: cover 38% cover 46%; }
+    .plate .fig { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .count { display: inline-grid; color: transparent; }
+    .count::after { content: counter(n); counter-reset: n var(--n); grid-area: 1 / 1; color: var(--fg); justify-self: end;
+      animation: tally 1ms linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+    .count > span { grid-area: 1 / 1; }
+  }
+}
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@keyframes tally { from { --n: 0; } to { --n: 572; } }
+@keyframes lit { 0%, 100% { opacity: 0.22; } 25%, 75% { opacity: 1; } }
+@keyframes show { to { opacity: 1; } }
+@keyframes settle { from { opacity: 0; transform: translateY(26px); } }
+/* Section IV: the numbers as a booktabs table, the client's words as an epigraph */
+.bt { width: 100%; border-collapse: collapse; border-top: 1.5px solid var(--fg); border-bottom: 1.5px solid var(--fg); font-variant-numeric: lining-nums tabular-nums; }
+.bt caption { caption-side: top; text-align: left; padding-bottom: 10px; font-size: 0.95em; color: var(--muted); font-style: italic; }
+.bt caption .dgl-fn { font-style: normal; }
+.bt th { padding: 8px 0 6px; border-bottom: 1px solid var(--fg); text-align: left; font-weight: 400; font-variant-caps: all-small-caps; letter-spacing: 0.1em; color: var(--muted); }
+.bt td { padding: 9px 0; font-size: 1.12em; color: var(--fg); }
+.bt tr + tr td { border-top: 1px solid var(--hairline); }
+.bt .r { text-align: right; }
+.quote { margin: 34px 0 0; padding-left: 26px; border-left: 1px solid var(--accent); }
+.quote p { color: var(--fg); font-size: 1.32em; line-height: 1.38; font-style: italic; }
+.quote .cite { margin-top: 10px; font-size: 1em; font-style: normal; font-variant-caps: all-small-caps; letter-spacing: 0.06em; color: var(--muted); }
+.close { margin-top: 60px; text-align: center; }
+.close h2 { font-size: clamp(1.7em, 3vw, 2.3em); font-style: italic; }
+.close p { margin-top: 10px; }
+.close .actions { justify-content: center; }
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; }
-  .ads { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .sec { grid-template-columns: 1fr; margin-top: 52px; }
-  .row { grid-template-columns: 1fr; gap: 2px; }
-  .close { grid-template-columns: 1fr; padding: 24px 20px; }
+  .title { grid-template-columns: 1fr; padding-top: 30px; }
+  .plate { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 14px; }
+  .sec { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+}
+@media (max-width: 900px) {
+  .anat { grid-template-columns: minmax(0, 1fr); }
+  .anat .sticky { top: 0; z-index: 2; padding: 10px 0 12px; background: var(--bg); display: grid; grid-template-columns: 112px 1fr; gap: 0 16px; align-items: end; }
+  .anat .fig { width: 112px; } .anat .fig figcaption { display: none; }
+  .tl, .tlk { width: 100%; }
+  .note { min-height: 46vh; }
 }
 @media (max-width: 600px) {
-  .ads { grid-template-columns: repeat(2, 1fr); }
+  .title h1 { font-size: 2.25em; }
+  .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
+  .why { display: none; }
 }
 </style>
 <script src="/assets/meta-pixel.js" defer></script>
+<script src="/assets/blackhole.js" defer></script>
+<script>
+// Section I: the ad plays where it is instead of opening its page; another click pauses it
+addEventListener('DOMContentLoaded', () => {
+  const a = document.querySelector('.anat .tile'); if (!a) return;
+  a.setAttribute('role', 'button'); a.setAttribute('aria-label', 'Play the ad');
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    let v = a.querySelector('video');
+    if (!v) {
+      v = document.createElement('video'); v.src = 'https://work.darkgravitylabs.com/media/beef-stick-video-ad.mp4';
+      v.playsInline = true; v.preload = 'auto'; a.append(v);
+      v.addEventListener('ended', () => a.classList.remove('playing'));
+    }
+    if (v.paused) { v.play(); a.classList.add('playing'); } else { v.pause(); a.classList.remove('playing'); }
+  });
+});
+</script>
 </head>
 <body>
 <!-- brand:header -->
@@ -75,10 +158,11 @@
 </header>
 <!-- /brand:header -->
 <main>
-<section class="hero">
+<section class="wrap title">
 <div>
 <p class="dgl-eyebrow">AI ad creatives</p>
 <h1>Never run out of ads to launch again.</h1>
+<p class="by"><img src="/assets/yannik-portrait.webp" alt="" width="38" height="38"><span>Dr. Yannik Zimmermann<i>Physics PhD · from Würzburg, Germany · based in Warsaw</i></span></p>
 </div>
 <div>
 <p class="lede">I send you ready to run statics and videos every month, no shoot. Or I set up the same system in house so your team makes them.</p>
@@ -86,50 +170,76 @@
 <p class="why">The biggest brands on Meta simply run more ads. They launch about 19 new ones a week, the smallest about 3 (Motion).</p>
 </div>
 </section>
-<section class="ads" aria-label="Ads">
-<a class="tile video" href="https://work.darkgravitylabs.com/beef-stick-video-ad"><img src="/img/beef-stick-video-ad.webp" alt="Can&#x27;t face another protein bar?" width="540" height="960"></a>
-<a class="tile" href="https://work.darkgravitylabs.com/dog-treat-ad"><img src="/img/dog-treat-ad.webp" alt="61% protein. Just 1% fat." width="540" height="960"></a>
-<a class="tile video" href="https://work.darkgravitylabs.com/grip-sock-video-ad"><img src="/img/grip-sock-video-ad.webp" alt="Reformer regulars, meet non-slip knit." width="540" height="960"></a>
-<a class="tile" href="https://work.darkgravitylabs.com/press-on-nails-ad"><img src="/img/press-on-nails-ad.webp" alt="Salon nails in minutes." width="540" height="960"></a>
-<a class="tile video" href="https://work.darkgravitylabs.com/hair-clay-story-video-ad"><img src="/img/hair-clay-story-video-ad.webp" alt="Who the hell is Valentina?" width="540" height="960"></a>
-<a class="tile" href="https://work.darkgravitylabs.com/skincare-ad-set"><img src="/img/skincare-ad-set.webp" alt="Glass skin, no glitter." width="540" height="960"></a>
-<a class="tile video" href="https://work.darkgravitylabs.com/party-tv-video-ad"><img src="/img/party-tv-video-ad.webp" alt="We&#x27;re live outside the most exclusive pre-halloween party in Warsaw" width="540" height="960" loading="lazy"></a>
-<a class="tile" href="https://work.darkgravitylabs.com/resort-ad"><img src="/img/resort-ad.webp" alt="Wake up next to the Smokies" width="540" height="960" loading="lazy"></a>
-<a class="tile video" href="https://work.darkgravitylabs.com/plush-motion-video-ad"><img src="/img/plush-motion-video-ad.webp" alt="A real tardigrade, to scale" width="540" height="960" loading="lazy"></a>
-<a class="tile video" href="https://work.darkgravitylabs.com/clay-video-ad"><img src="/img/clay-video-ad.webp" alt="Dog owners. I&#x27;m your slipper. Help me!" width="540" height="960" loading="lazy"></a>
-<a class="tile video" href="https://work.darkgravitylabs.com/ugc-video-ad"><img src="/img/ugc-video-ad.webp" alt="Football fans, want your own name on the back?" width="540" height="960" loading="lazy"></a>
-<a class="tile video" href="https://work.darkgravitylabs.com/glowcut-hook-video-ad"><img src="/img/glowcut-hook-video-ad.webp" alt="Full stomach, hungry head." width="540" height="960" loading="lazy"></a>
+<section class="wrap" aria-label="Ads">
+<div class="plate">
+<figure class="fig dgl-plate"><a class="tile video" href="https://work.darkgravitylabs.com/beef-stick-video-ad"><img src="/img/beef-stick-video-ad.webp" alt="Can&#x27;t face another protein bar?" width="540" height="960" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 1</span><i>Can&#x27;t face another protein bar?</i></figcaption></figure>
+<figure class="fig dgl-plate"><a class="tile" href="https://work.darkgravitylabs.com/dog-treat-ad"><img src="/img/dog-treat-ad.webp" alt="61% protein. Just 1% fat." width="540" height="960" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 2</span><i>61% protein. Just 1% fat.</i></figcaption></figure>
+<figure class="fig dgl-plate"><a class="tile video" href="https://work.darkgravitylabs.com/grip-sock-video-ad"><img src="/img/grip-sock-video-ad.webp" alt="Reformer regulars, meet non-slip knit." width="540" height="960" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 3</span><i>Reformer regulars, meet non-slip knit.</i></figcaption></figure>
+<figure class="fig dgl-plate"><a class="tile" href="https://work.darkgravitylabs.com/press-on-nails-ad"><img src="/img/press-on-nails-ad.webp" alt="Salon nails in minutes." width="540" height="960" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 4</span><i>Salon nails in minutes.</i></figcaption></figure>
+<figure class="fig dgl-plate"><a class="tile video" href="https://work.darkgravitylabs.com/hair-clay-story-video-ad"><img src="/img/hair-clay-story-video-ad.webp" alt="Who the hell is Valentina?" width="540" height="960" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 5</span><i>Who the hell is Valentina?</i></figcaption></figure>
+<figure class="fig dgl-plate"><a class="tile" href="https://work.darkgravitylabs.com/skincare-ad-set"><img src="/img/skincare-ad-set.webp" alt="Glass skin, no glitter." width="540" height="960" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 6</span><i>Glass skin, no glitter.</i></figcaption></figure>
+<figure class="fig dgl-plate"><a class="tile video" href="https://work.darkgravitylabs.com/party-tv-video-ad"><img src="/img/party-tv-video-ad.webp" alt="We&#x27;re live outside the most exclusive pre-halloween party in Warsaw" width="540" height="960" loading="lazy" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 7</span><i>We&#x27;re live outside the most exclusive pre-halloween party in Warsaw</i></figcaption></figure>
+<figure class="fig dgl-plate"><a class="tile" href="https://work.darkgravitylabs.com/resort-ad"><img src="/img/resort-ad.webp" alt="Wake up next to the Smokies" width="540" height="960" loading="lazy" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 8</span><i>Wake up next to the Smokies</i></figcaption></figure>
+<figure class="fig dgl-plate"><a class="tile video" href="https://work.darkgravitylabs.com/plush-motion-video-ad"><img src="/img/plush-motion-video-ad.webp" alt="A real tardigrade, to scale" width="540" height="960" loading="lazy" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 9</span><i>A real tardigrade, to scale</i></figcaption></figure>
+<figure class="fig dgl-plate"><a class="tile video" href="https://work.darkgravitylabs.com/clay-video-ad"><img src="/img/clay-video-ad.webp" alt="Dog owners. I&#x27;m your slipper. Help me!" width="540" height="960" loading="lazy" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 10</span><i>Dog owners. I&#x27;m your slipper. Help me!</i></figcaption></figure>
+<figure class="fig dgl-plate"><a class="tile video" href="https://work.darkgravitylabs.com/ugc-video-ad"><img src="/img/ugc-video-ad.webp" alt="Football fans, want your own name on the back?" width="540" height="960" loading="lazy" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 11</span><i>Football fans, want your own name on the back?</i></figcaption></figure>
+<figure class="fig dgl-plate"><a class="tile video" href="https://work.darkgravitylabs.com/glowcut-hook-video-ad"><img src="/img/glowcut-hook-video-ad.webp" alt="Full stomach, hungry head." width="540" height="960" loading="lazy" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 12</span><i>Full stomach, hungry head.</i></figcaption></figure>
+</div>
+<p class="platecap"><span><span class="dgl-fn">Plate I.</span>Client work, paid tests, free samples and spec ads for real brands, plus one for my own party in Warsaw that ran on Meta.</span><a href="https://work.darkgravitylabs.com">See all ads</a></p>
 </section>
-<p class="caption"><span>Client work, paid tests, free samples and spec ads for real brands, plus one for my own party in Warsaw that ran on Meta.</span><a href="https://work.darkgravitylabs.com">See all ads</a></p>
-<section class="sec"><div><p class="dgl-eyebrow">01</p><h2>Two ways to work with me</h2></div>
+<p class="orn" aria-hidden="true">&#x2766;</p>
+<section class="wrap sec anat">
+<div class="sticky">
+<figure class="fig dgl-plate"><a class="tile video" href="https://work.darkgravitylabs.com/beef-stick-video-ad"><img src="/img/beef-stick-video-ad.webp" alt="Can&#x27;t face another protein bar?" width="540" height="960" loading="lazy" decoding="async"><img class="fr fr2" src="/img/beef-stick-video-ad-2.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><img class="fr fr3" src="/img/beef-stick-video-ad-3.webp" alt="" width="540" height="960" loading="lazy" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 1</span><i>Angus Way, 18 s</i></figcaption></figure>
+<div><div class="tl" aria-hidden="true"><span></span><span></span><span></span></div><p class="tlk" aria-hidden="true"><span>0 s</span><span>18 s</span></p></div>
+</div>
 <div>
-<div class="row"><h3>Fresh Ads, done for you</h3><p>Every month I send ready to run statics and videos from your product photos. Each video comes split into hook, body and call to action, so you can swap hooks and test.</p></div>
+<h2><span class="n">I</span>One ad, taken apart</h2>
+<div class="notes">
+<div class="note"><h3><span class="t">0 to 3 s</span>The hook</h3><p>First line on screen: <i>&ldquo;Can&#x27;t face another protein bar?&rdquo;</i> It names the problem the viewer already has. If that&#x27;s you, you keep watching.</p></div>
+<div class="note"><h3><span class="t">3 to 14 s</span>The body</h3><p>Then the product itself, in clay stop motion. I made it with AI from the brand&#x27;s packshots, and it says &ldquo;100% British grass-fed beef&rdquo;.</p></div>
+<div class="note"><h3><span class="t">14 to 18 s</span>One ask</h3><p>&ldquo;Get your sticks&rdquo; and the website. Every video I deliver comes split into hook, body and CTA. So you can swap in new hooks and test.</p></div>
+</div>
+</div>
+</section>
+<section class="wrap sec"><h2><span class="n">II</span>Two ways to work with me</h2>
+<div>
+<div class="row"><h3>Fresh Ads, done for you</h3><p class="dropcap">Every month I send ready to run statics and videos from your product photos. Each video comes split into hook, body and call to action, so you can swap hooks and test.</p></div>
 <div class="row"><h3>Fresh Ads In-House</h3><p>I install the same ad making system on your setup, so your team or agency makes the ads themselves. We figure out the scope and price on a call.</p></div>
 </div></section>
-<section class="sec"><div><p class="dgl-eyebrow">02</p><h2>Questions</h2></div>
+<section class="wrap sec"><h2><span class="n">III</span>Questions</h2>
 <div>
 <div class="row"><h3>Won&#x27;t they look like AI?</h3><p>Real photographs set the look. I check every word and compare the product to your photos. A stranger reads each ad, and I see all of them before you.</p></div>
 <div class="row"><h3>What if some ads aren&#x27;t good?</h3><p>Any ad you wouldn&#x27;t run, I replace. And you can cancel any month.</p></div>
 <div class="row"><h3>What do you need from me?</h3><p>Your store link and the product. I work from your shop&#x27;s product photos, no shoot. Ads come ready to upload in 3 working days. Running them stays with your team.</p></div>
 </div></section>
-<section class="sec"><div><p class="dgl-eyebrow">03</p><h2>What I&#x27;ve made for one client</h2></div>
+<section class="wrap sec"><h2><span class="n">IV</span>What I&#x27;ve made for one client</h2>
 <div>
-<p class="stat">For a Shopify plush toy brand, 445 of my ads have run since August, with $24,199 of spend behind them.</p>
-<p class="stat-note">Numbers as of October 2026</p>
-<blockquote class="quote"><p>"Yannik built me an AI tool that generates my ad images efficiently, and it took my single biggest production bottleneck off the table."</p><p class="cite">James, owner of Gage Beasley, the plush toy brand</p></blockquote>
+<table class="bt">
+<caption><span class="dgl-fn">Table 1.</span>A Shopify plush toy brand. Meta data up to 22 November 2026.</caption>
+<thead><tr><th>Since August</th><th class="r">Total</th></tr></thead>
+<tbody>
+<tr><td>Ads I made that ran</td><td class="r"><span class="count"><span>572</span></span></td></tr>
+<tr><td>Ad spend behind them</td><td class="r">$64,165</td></tr>
+</tbody>
+</table>
+<blockquote class="quote"><p>&ldquo;Yannik built me an AI tool that generates my ad images efficiently, and it took my single biggest production bottleneck off the table.&rdquo;</p><p class="cite">James, owner of Gage Beasley, the plush toy brand</p></blockquote>
 </div></section>
-<section class="close">
-<div><h2>Which product should we start with?</h2><p>Book a call, or just send me the product page and I&#x27;ll take a look.</p></div>
+<p class="orn" aria-hidden="true">&#x2619;&ensp;&#x2766;&ensp;&#x2767;</p>
+<section class="wrap close">
+<h2>Which product should we start with?</h2><p>Book a call, or just send me the product page and I&#x27;ll take a look.</p>
 <p class="actions"><a class="cta" href="https://cal.com/darkgravitylabs-yannik/consult">Book a call for ads</a><a class="cta ghost" href="mailto:yannik@darkgravitylabs.com">yannik@darkgravitylabs.com</a></p>
 </section>
 </main>
 <!-- brand:footer -->
 <footer class="dgl-footer">
+<div class="dgl-hole" data-bh="stage" role="img" aria-label="The Dark Gravity Labs black hole, simulated live."></div>
+<p class="dgl-fig"><span class="n">Colophon.</span>The Dark Gravity Labs black hole, simulated live. <span class="hm">Your mouse pulls the gas. Click and hold to pull way harder.</span><span class="ht">Your finger pulls the gas. Just touch and hold.</span></p>
 <div class="dgl-footer-row">
 <img class="dgl-bio-photo" src="/assets/yannik-portrait.webp" alt="Dr. Yannik Zimmermann" width="48" height="48" loading="lazy" decoding="async">
 <div class="dgl-bio-text">
 <p class="dgl-bio-name">Dr. Yannik Zimmermann</p>
-<p class="dgl-bio-desc">I did my PhD in physics, then worked as a data scientist, and now I make ads with AI for ecommerce brands from Warsaw. Same thing really: you look at a lot of data until you see the pattern, then you build on it.</p>
+<p class="dgl-bio-desc">I did my PhD in physics, then worked as a data scientist, and now I make ads with AI for ecommerce brands. Same thing really: you look at a lot of data until you see the pattern, then you build on it.</p>
 </div>
 <p class="dgl-meta"><a href="mailto:yannik@darkgravitylabs.com">yannik@darkgravitylabs.com</a><a class="dgl-meta-cta" href="https://cal.com/darkgravitylabs-yannik/consult">Book a call</a></p>
 </div>

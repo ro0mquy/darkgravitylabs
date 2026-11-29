@@ -1,211 +1,245 @@
-/* Dark Gravity Labs brand kit, "Night reel": the black-hole bar, an ember accent, mono labels.
-   Light by default; dark when the device asks for it (prefers-color-scheme). Yannik's pick 123,
-   2026-10-28. Shared by darkgravitylabs.com and work.darkgravitylabs.com. Source of truth: the
-   brand kit folder final/brand/. Never edit a copy: edit the source, then run sync-brand
-   (homepage) and build.py (work). Shared rules only; page layouts live in each site's own CSS,
-   which reads only these variables, so it follows the scheme. Every asset sits flat under /assets/.
-   Fonts: Outfit and JetBrains Mono, self-hosted, SIL OFL 1.1 (OFL.txt, OFL-JetBrainsMono.txt). */
+/* Dark Gravity Labs brand kit, "Paper": set like a well-made paper (Yannik 2026-11-28, "premium type of look. a bit
+   academic inspired ... the typography style of lesswrong"; built in
+   https://ampcode.com/threads/T-01a2226c-2360-775e-9785-5fa7c5d9bc6b). EB Garamond with small caps and old-style
+   figures on paper, one ember accent, the live black hole in the bar on top and in the footer (blackhole.js).
+   Shared by darkgravitylabs.com and work.darkgravitylabs.com. Source of truth: this folder, final/brand/. Never edit
+   a copy: edit here, then run sync-brand (homepage) and build.py (work). Shared rules only; page layouts live in
+   each site's own CSS, which reads only these variables. Every asset sits flat under /assets/.
+   Font: EB Garamond 400 roman and italic, self-hosted subsets, SIL OFL 1.1 (OFL-EBGaramond.txt).
+   Looks: "ivory" in light mode and "night" in dark mode, following the device (Yannik 2026-11-28: "ivory for light
+   mode and we need a dark mode to match (eg based on night)"); <html data-v="ivory|night"> forces one. */
 @font-face {
-  font-family: "Outfit";
+  font-family: "EB Garamond";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 400;
   font-display: swap;
-  src: url(/assets/outfit-latin-ext.woff2) format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url(/assets/eb-garamond-400.woff2) format("woff2");
 }
 @font-face {
-  font-family: "Outfit";
-  font-style: normal;
-  font-weight: 400 800;
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
-  src: url(/assets/outfit-latin.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/assets/jetbrains-mono-latin-500.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url(/assets/eb-garamond-400-italic.woff2) format("woff2");
 }
 
 :root {
-  color-scheme: light dark;
-  --bg: #faf8f5;
-  --surface: #f0ece6;
-  --fg: #16161a;
-  --fg-soft: #3f3f46;
-  --muted: #6b6560;
-  --border: #e4ded6;
-  --hairline: rgba(22, 22, 26, 0.10);
-  /* ember, burnt so it reads on light: 5.1:1 on --bg, 4.6:1 on --surface, white text 5.4:1 */
-  --accent: #ad4f1d;
-  --accent-soft: rgba(173, 79, 29, 0.08);
-  --button-bg: #ad4f1d;
-  --button-fg: #ffffff;
-  /* the peach ember of B stays on the dark bar (10:1 there) */
-  --bar-cta-bg: #f0a878;
-  --bar-cta-fg: #140b05;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --display: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* spacing and shape */
-  --col: 760px;
+  color-scheme: light;
+  --bg: #f7f5ef;
+  --surface: #efebe2;
+  --fg: #1c1b19;
+  --fg-soft: #2f2d29;
+  --muted: #6d675c;
+  --border: #d9d3c6;
+  --hairline: rgba(28, 27, 25, 0.12);
+  /* ember, burnt so it reads on paper: 5.6:1 on --bg */
+  --accent: #a8461c;
+  --accent-soft: rgba(168, 70, 28, 0.08);
+  --button-bg: #1c1b19;
+  --button-fg: #f7f5ef;
+  --bar-cta-bg: transparent;
+  --bar-cta-fg: #f2a476;
+  --ink-dark: #060708;
+  --serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: var(--serif);
+  --display: var(--serif);
+  /* spacing and shape: sharp corners, like a printed plate */
+  --col: 680px;
   --pad: 40px;
-  --wide: min(1280px, 94vw);
-  --top: 40px;
+  --wide: min(1180px, 92vw);
+  --top: 44px;
   --bar: 60px;
-  --radius: 14px;
+  --radius: 0px;
   --rule: 1px solid var(--border);
-  --card-shadow: 0 1px 2px rgba(40, 24, 10, 0.06), 0 14px 30px -16px rgba(40, 24, 10, 0.30);
-  --ghost-hover: #e7e1d8;
+  --card-shadow: none;
+  --ghost-hover: #e6e1d6;
+}
+:root[data-v="night"] {
+  color-scheme: dark;
+  --bg: #0c0c0e;
+  --surface: #16161a;
+  --fg: #ece6da;
+  --fg-soft: #d3ccbf;
+  --muted: #958d80;
+  --border: #2a2a2f;
+  --hairline: rgba(236, 230, 218, 0.12);
+  --accent: #f0a070;
+  --accent-soft: rgba(240, 160, 112, 0.12);
+  --button-bg: #f0a070;
+  --button-fg: #140b05;
+  --ghost-hover: #202026;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0a0a0b;
-    --surface: #131316;
-    --fg: #eef1f2;
-    --fg-soft: #c2c9d1;
-    --muted: #8b95a5;
-    --border: #26282e;
-    --hairline: rgba(255, 255, 255, 0.10);
-    /* on dark the ember is the bar's peach: 10:1 on --bg */
-    --accent: #f0a878;
-    --accent-soft: rgba(240, 168, 120, 0.12);
-    --button-bg: #f0a878;
+  :root:not([data-v="ivory"]) {
+    color-scheme: dark;
+    --bg: #0c0c0e;
+    --surface: #16161a;
+    --fg: #ece6da;
+    --fg-soft: #d3ccbf;
+    --muted: #958d80;
+    --border: #2a2a2f;
+    --hairline: rgba(236, 230, 218, 0.12);
+    --accent: #f0a070;
+    --accent-soft: rgba(240, 160, 112, 0.12);
+    --button-bg: #f0a070;
     --button-fg: #140b05;
-    --card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 48px -24px rgba(0, 0, 0, 0.9);
-    --ghost-hover: #1c1d22;
+    --ghost-hover: #202026;
   }
 }
 @media (max-width: 600px) {
-  :root { --pad: 18px; --top: 28px; --bar: 54px; --wide: calc(100vw - 36px); --radius: 12px; }
+  :root { --pad: 20px; --top: 28px; --bar: 54px; --wide: calc(100vw - 40px); }
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+html { background: var(--ink-dark); }
 body {
-  font-family: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  line-height: 1.6;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.5;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
   color: var(--fg-soft);
-  background: var(--bg);
+  background: var(--ink-dark);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-h1, h2, h3 { font-family: var(--display); color: var(--fg); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; text-wrap: balance; }
-h1 { font-size: 1.7em; letter-spacing: -0.025em; }
-h2 { font-size: 1.3em; }
-h3 { font-size: 1.05em; }
+main { display: block; background: var(--bg); }
+@media (max-width: 600px) { body { font-size: 18px; } }
+h1, h2, h3 { font-family: var(--serif); color: var(--fg); font-weight: 400; letter-spacing: -0.005em; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: 2.2em; }
+h2 { font-size: 1.45em; }
+h3 { font-size: 1.1em; }
 p { text-wrap: pretty; }
-strong { color: var(--fg); font-weight: 600; }
-a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
-a:hover { border-bottom-color: currentColor; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+strong, b { color: var(--fg); font-weight: 400; font-variant-caps: small-caps; letter-spacing: 0.03em; }
+i, em { font-style: italic; }
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color 0.2s; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* Mono label, as in mdbin's eyebrows and section numbers */
-.dgl-eyebrow {
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--accent);
-}
+/* Small capitals label: kickers, section numbers, captions' "Fig." */
+.dgl-eyebrow { font-variant-caps: all-small-caps; font-size: 1.02rem; letter-spacing: 0.12em; color: var(--accent); }
+/* A fleuron between sections, like an old book: <p class="dgl-orn" aria-hidden="true">❦</p> */
+.dgl-orn { text-align: center; color: var(--accent); font-size: 1.5rem; line-height: 1; margin: 46px auto 6px; user-select: none; }
 
-/* Buttons: solid fill, small radius; .ghost is the quieter second button */
+/* Buttons: ink rectangles with small caps, a gentle lift on hover; .ghost is the quieter second button */
 a.cta {
   display: inline-block;
-  padding: 10px 18px;
-  border: 0;
-  border-radius: 8px;
+  padding: 11px 20px 12px;
+  border: 1px solid var(--button-bg);
+  border-radius: 0;
   background: var(--button-bg);
   color: var(--button-fg);
-  font-weight: 600;
-  line-height: 1.4;
-  transition: opacity 0.15s, transform 0.1s;
+  font-variant-caps: all-small-caps;
+  font-size: 1.08rem;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, background 0.2s;
 }
-a.cta:hover { opacity: 0.88; }
-a.cta:active { transform: translateY(1px); }
-a.cta.ghost { background: var(--surface); color: var(--fg); }
-a.cta.ghost:hover { opacity: 1; background: var(--ghost-hover); }
+a.cta:hover { transform: translateY(-2px); box-shadow: 0 6px 0 -2px color-mix(in srgb, var(--accent) 55%, transparent); }
+a.cta:active { transform: translateY(0); box-shadow: none; }
+a.cta.ghost { background: transparent; color: var(--fg); border-color: var(--fg); }
+a.cta.ghost:hover { background: var(--ghost-hover); }
 
-/* Header: a slim bar over the black-hole image, not sticky */
-.dgl-header {
-  position: relative;
-  overflow: hidden;
-  background: #08080a;
-}
-.dgl-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url(/assets/dgl-hero.webp) 50% 52% / max(1200px, 100%) auto no-repeat;
-  opacity: 0.85;
-}
-.dgl-header::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, rgba(8, 8, 10, 0.92) 0%, rgba(8, 8, 10, 0.45) 50%, rgba(8, 8, 10, 0.92) 100%);
-}
-.dgl-bar {
-  position: relative;
-  z-index: 1;
-  height: var(--bar);
-  max-width: var(--wide);
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.dgl-header a { border: 0; }
+/* Header: the slim black-hole bar, the still picture (no animation up here, so nothing pulls the eye off the ads). */
+/* z-index: the footer under the page (sticky, z-index 0) is a full screen tall, so the header must sit above it */
+.dgl-header { position: relative; z-index: 1; overflow: hidden; background: var(--ink-dark); }
+.dgl-header::before { content: ""; position: absolute; inset: 0; background: url(/assets/dgl-hero.webp) 50% 52% / max(1000px, 82%) auto no-repeat; opacity: 0.9; }
+.dgl-header::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to right, rgba(6, 7, 8, 0.85) 0%, rgba(6, 7, 8, 0.15) 32%, rgba(6, 7, 8, 0.15) 68%, rgba(6, 7, 8, 0.85) 100%); }
+.dgl-bh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: dgl-bh-in 1.6s ease both; }
+@keyframes dgl-bh-in { from { opacity: 0; } }
+.dgl-bar { position: relative; z-index: 1; height: var(--bar); max-width: var(--wide); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.dgl-header a, .dgl-wordmark { text-decoration: none; text-shadow: 0 0 14px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.9); }
 .dgl-mark { display: none; }
-.dgl-wordmark {
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.9);
-}
-.dgl-nav { display: flex; align-items: center; gap: 22px; }
-.dgl-nav a {
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.82);
-}
+.dgl-wordmark { white-space: nowrap; font-variant-caps: all-small-caps; font-size: 1.22rem; letter-spacing: 0.16em; color: #f1ebdf; }
+.dgl-nav { display: flex; align-items: center; gap: 26px; }
+.dgl-nav a { white-space: nowrap; font-variant-caps: all-small-caps; font-size: 1.1rem; letter-spacing: 0.12em; color: rgba(241, 235, 223, 0.82); transition: color 0.2s; }
 .dgl-nav a:hover { color: #fff; }
-.dgl-nav a.dgl-nav-cta { padding: 8px 13px; border-radius: 6px; background: var(--bar-cta-bg); color: var(--bar-cta-fg); }
-.dgl-nav a.dgl-nav-cta:hover { opacity: 0.88; color: var(--bar-cta-fg); }
+.dgl-nav a.dgl-nav-cta { color: var(--bar-cta-fg); border-bottom: 1px solid color-mix(in srgb, var(--bar-cta-fg) 45%, transparent); padding-bottom: 1px; }
+.dgl-nav a.dgl-nav-cta:hover { color: #ffc49e; border-bottom-color: currentColor; }
 
-/* Footer: one row on a dark surface, entity line under it */
-.dgl-footer { max-width: var(--wide); margin: 56px auto 0; padding: 22px 0 28px; border-top: var(--rule); }
-.dgl-footer-row { display: flex; align-items: center; gap: 14px; }
-.dgl-bio-photo { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+/* How a picture sits on the page (<html data-plate>): "mount", a thin mat of lighter paper and a hairline, like a
+   mounted print (default, Yannik 2026-11-28: "plus mount style"); "marks", printer's corner marks just outside it;
+   "rule", a thin ink rule round it with a margin of paper; "plain", nothing but a soft shadow. Each site's CSS puts
+   --plate-shadow on its pictures and widens its grid gaps by --plate-pad; .dgl-plate below draws the marks. */
+:root, :root[data-plate="mount"] { --plate-ticks: none; --plate-pad: 6px; --mount: #fffdf8;
+  --plate-shadow: 0 0 0 5px var(--mount), 0 0 0 6px var(--border), 0 12px 22px -14px rgba(0, 0, 0, 0.35);
+  --plate-hover: 0 0 0 5px var(--mount), 0 0 0 6px color-mix(in srgb, var(--accent) 60%, var(--border)), 0 16px 26px -14px rgba(0, 0, 0, 0.4); }
+:root[data-plate="marks"] { --plate-shadow: none; --plate-hover: none; --plate-ticks: block; --plate-pad: 0px; }
+:root[data-plate="rule"] { --plate-ticks: none; --plate-pad: 6px;
+  --plate-shadow: 0 0 0 5px var(--bg), 0 0 0 6px color-mix(in srgb, var(--fg) 45%, transparent);
+  --plate-hover: 0 0 0 5px var(--bg), 0 0 0 6px var(--accent); }
+:root[data-plate="plain"] { --plate-ticks: none; --plate-pad: 0px;
+  --plate-shadow: 0 1px 2px rgba(0, 0, 0, 0.14), 0 14px 30px -18px rgba(0, 0, 0, 0.5);
+  --plate-hover: 0 2px 4px rgba(0, 0, 0, 0.16), 0 22px 40px -18px rgba(0, 0, 0, 0.55); }
+:root[data-v="night"] { --mount: #1c1c21; }
+@media (prefers-color-scheme: dark) { :root:not([data-v="ivory"]) { --mount: #1c1c21; } }
+
+/* Figure plates: an ad framed by four printer's corner marks just outside it, which close in on hover. The plate is a
+   grid whose first child is the picture; the marks share its cell, so they follow its size. Captions go after it. */
+.dgl-plate { display: grid; align-content: start; --tick: color-mix(in srgb, var(--fg) 34%, transparent); }
+.dgl-plate > :first-child { grid-area: 1 / 1; }
+.dgl-plate::after { content: ""; display: var(--plate-ticks); grid-area: 1 / 1; margin: -7px; z-index: 1; pointer-events: none;
+  --a: linear-gradient(var(--tick), var(--tick));
+  background: var(--a) 0 0 / 11px 1px, var(--a) 0 0 / 1px 11px, var(--a) 100% 0 / 11px 1px, var(--a) 100% 0 / 1px 11px,
+    var(--a) 0 100% / 11px 1px, var(--a) 0 100% / 1px 11px, var(--a) 100% 100% / 11px 1px, var(--a) 100% 100% / 1px 11px;
+  background-repeat: no-repeat; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.dgl-plate:hover { --tick: var(--accent); }
+.dgl-plate:hover::after { transform: scale(0.982); }
+/* "Fig. 3" before a caption */
+.dgl-fn { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: 0.08em; color: var(--accent); margin-right: 0.4em; white-space: nowrap; }
+
+/* Footer: the night under the paper. It sits under <main> (sticky at the bottom, behind it), so scrolling to the end
+   lifts the page off the black hole like a sheet; then it is yours to play with (blackhole.js). Under it the author
+   and the legal line. On the night look the page is a little translucent, so the hole glows through it all along. */
+main { position: relative; z-index: 1; box-shadow: 0 22px 36px -18px rgba(0, 0, 0, 0.75); }
+:root[data-v="night"] main { background: rgba(12, 12, 14, 0.9); }
+@media (prefers-color-scheme: dark) { :root:not([data-v="ivory"]) main { background: rgba(12, 12, 14, 0.9); } }
+.dgl-footer > :not(.dgl-hole) { transition: opacity 0.4s; }
+:root[data-v="night"] .dgl-footer.bh-under > :not(.dgl-hole) { opacity: 0; }
+@media (prefers-color-scheme: dark) { :root:not([data-v="ivory"]) .dgl-footer.bh-under > :not(.dgl-hole) { opacity: 0; } }
+.dgl-footer { position: sticky; bottom: 0; z-index: 0; color: #b9b2a5; background: var(--ink-dark); --foot-rest: 250px; }
+.dgl-footer a { color: #f2a476; }
+/* the hole fills the screen above the author and legal line, so the arch is never cut off */
+.dgl-hole { position: relative; height: max(300px, calc(100svh - var(--foot-rest))); overflow: hidden;
+  touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+  background: var(--ink-dark) url(/assets/dgl-hero.webp) 50% 50% / cover no-repeat; }
+.dgl-hole:active { cursor: grabbing; }
+.dgl-hole.bh-live { background-image: none; }
+.dgl-hole::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(rgba(6, 7, 8, 0.55), transparent 18%, transparent 82%, var(--ink-dark)); }
+.dgl-fig { max-width: var(--wide); margin: 0 auto; padding: 10px 0 0; font-style: italic; font-size: 1.06rem; color: #b3ab9d; }
+.dgl-fig .n { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: 0.08em; color: #f2a476; margin-right: 0.35em; }
+.dgl-fig .ht { display: none; }
+@media (hover: none) { .dgl-fig .hm { display: none; } .dgl-fig .ht { display: inline; } }
+.dgl-footer-row { max-width: var(--wide); margin: 18px auto 0; padding: 30px 0 0; display: flex; align-items: center; gap: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.dgl-bio-photo { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; filter: grayscale(0.2); }
 .dgl-bio-text { flex: 1; min-width: 0; }
-.dgl-bio-name { font-weight: 600; color: var(--fg); line-height: 1.3; }
-.dgl-bio-desc { font-size: 0.9em; color: var(--muted); line-height: 1.45; max-width: 64ch; }
-.dgl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 0.9em; }
-.dgl-meta a { color: var(--fg-soft); }
-.dgl-meta a.dgl-meta-cta { padding: 8px 14px; border-radius: 8px; background: var(--button-bg); color: var(--button-fg); font-weight: 600; border: 0; }
-.dgl-legal { margin-top: 14px; font-family: var(--mono); font-size: 0.7em; letter-spacing: 0.04em; color: var(--muted); }
+.dgl-bio-name { color: #f1ebdf; font-size: 1.1rem; line-height: 1.3; }
+.dgl-bio-desc { font-size: 1.06rem; color: #cfc8ba; line-height: 1.5; max-width: 66ch; }
+.dgl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; font-size: 1rem; }
+.dgl-meta a { color: #d9d2c4; }
+.dgl-meta a.dgl-meta-cta { padding: 9px 16px 10px; background: #f1ebdf; color: #111; text-decoration: none; font-variant-caps: all-small-caps; letter-spacing: 0.1em; font-size: 1.05rem; }
+.dgl-legal { max-width: var(--wide); margin: 0 auto; padding: 14px 0 26px; font-size: 0.92rem; color: #948d80; font-variant-numeric: lining-nums; }
+.dgl-legal a { color: #a49d90; }
+/* too short a screen for the footer to fit: it scrolls in normally */
+@media (max-height: 600px) { .dgl-footer { position: relative; } }
 
 @media (max-width: 600px) {
-  .dgl-wordmark { font-size: 0.68rem; letter-spacing: 0.14em; }
+  .dgl-wordmark { font-size: 1rem; letter-spacing: 0.1em; }
   .dgl-nav { gap: 14px; }
-  .dgl-nav a { font-size: 0.68rem; letter-spacing: 0.08em; }
-  .dgl-nav a.dgl-nav-cta { padding: 7px 10px; }
-  .dgl-footer { margin-top: 40px; }
+  .dgl-nav a { font-size: 0.98rem; letter-spacing: 0.06em; }
+  .dgl-footer { --foot-rest: 380px; }
+  /* on a phone the words span the whole bar, so the picture dims behind all of it */
+  .dgl-header::after { background: linear-gradient(to right, rgba(6, 7, 8, 0.8), rgba(6, 7, 8, 0.45) 40%, rgba(6, 7, 8, 0.45) 60%, rgba(6, 7, 8, 0.8)); }
+  .dgl-hole { height: max(260px, calc(100svh - var(--foot-rest))); }
   .dgl-footer-row { flex-wrap: wrap; align-items: flex-start; }
-  .dgl-bio-text { flex-basis: calc(100% - 62px); }
+  .dgl-bio-text { flex-basis: calc(100% - 68px); }
   .dgl-meta { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
-}
-@media (prefers-color-scheme: dark) {
-  .dgl-header { border-bottom: var(--rule); }
 }

@@ -37,21 +37,24 @@
     // camera 30 out, .15 rad above the disk
     vec3 ro=vec3(0,sin(.15),-cos(.15))*30.,fw=-ro/30.,rt=vec3(1,0,0),up=cross(fw,rt);
     vec3 rel=P-ro;float z=dot(rel,fw);vec2 b=vec2(dot(rel,rt),dot(rel,up))/z;
-    // gas pulled inside the disk's gap is seen where its light leaves the hole's pull: a grain beside the hole appears at
-    // r/sqrt(1-1/r), on or outside the shadow's edge, never inside it (the disk itself, from R0 out, keeps its place)
-    float r3=length(P);b*=mix(1.,inversesqrt(1.-1./max(r3,1.2)),smoothstep(3.3,2.3,r3));
     float dls=z-30.,th=.0866,bl=length(b);vec2 n=b/max(bl,1e-5),q=b;float vis=1.,mag=1.;
-    if(dls>0.){float e2=4.5*dls/(30.*z),sq=sqrt(bl*bl+4.*e2);
-      // no snapping onto the shadow's edge (grains piled up there as a bright seam): a grain whose bent image falls
-      // into the shadow fades out, the more the further behind the hole it is, so nothing jumps where the disk
-      // crosses from in front of the hole to behind it
-      if(!lens){float qq=(bl+sq)*.5;q=n*qq;mag=clamp(qq/max(bl,1e-4),1.,7.);vis=mix(1.,smoothstep(th*.95,th*1.2,qq),smoothstep(0.,2.,dls));}
-      // the bent image is as bright as the lens makes it (point-lens magnification, u = offset / Einstein radius):
-      // grains not far behind the hole's sides have a faint one, else they pile up as a bright horn where the lower
-      // ring meets the shadow
-      else{float qq=(sq-bl)*.5,u=max(bl,1e-5)/sqrt(e2);q=-n*qq;mag=clamp(qq/max(bl,1e-4),1.,7.);
-        vis=.75*smoothstep(th,th*1.35,qq)*min(1.,((u*u+2.)/(2.*u*sqrt(u*u+4.))-.5)*2.);}}
-    else if(lens)vis=0.;
+    // the main image, bent along the light's whole way out, not only once it is past the hole: a thin lens bends the
+    // light of a grain behind the hole by its depth dls and that of a grain in front not at all, which put a corner in
+    // every ring where it crosses the plane through the hole (the horns at the disk's inner edge). The bend of light
+    // leaving a point at depth dls, passing the hole at impact parameter p, is that of a thin lens at depth
+    // L = (dls + sqrt(dls^2 + p^2)) / 2: dls far behind, p/2 beside the hole, fading to nothing far in front. This also
+    // lifts gas pulled into the disk's gap out of the shadow. p is taken at the image, one step from the grain's offset.
+    // No snapping onto the shadow's edge (grains piled up there as a bright seam): a grain whose image falls into the
+    // shadow fades out, the more the further behind the hole it is
+    if(!lens){float L=.5*(dls+sqrt(dls*dls+900.*bl*bl)),qq=.5*(bl+sqrt(bl*bl+.6*L/z));
+      L=.5*(dls+sqrt(dls*dls+900.*qq*qq));qq=.5*(bl+sqrt(bl*bl+.6*L/z));
+      q=n*qq;mag=clamp(qq/max(bl,1e-4),1.,7.);vis=mix(1.,smoothstep(th*.95,th*1.2,qq),smoothstep(0.,2.,dls));}
+    // the faint image round the other side, only for grains behind the hole, as bright as the lens makes it (point-lens
+    // magnification, u = offset / Einstein radius): grains not far behind the hole's sides have a faint one, else they
+    // pile up as a bright horn where the lower ring meets the shadow
+    else if(dls>0.){float e2=4.5*dls/(30.*z),sq=sqrt(bl*bl+4.*e2),qq=(sq-bl)*.5,u=max(bl,1e-5)/sqrt(e2);q=-n*qq;
+      mag=clamp(qq/max(bl,1e-4),1.,7.);vis=.75*smoothstep(th,th*1.35,qq)*min(1.,((u*u+2.)/(2.*u*sqrt(u*u+4.))-.5)*2.);}
+    else vis=0.;
     gl_Position=vis==0.||z<2.?vec4(9,9,9,1):vec4(q.x*zoom/(.235*asp),q.y*zoom/.235,0,1);
     float hot=pow(2.6/max(r,2.6),.65);vec3 tg=normalize(vec3(-s.y,0,s.x));
     float dop=1./(1.-min(.6,sqrt(.5/max(r,2.))*.75)*dot(tg,-normalize(rel)));

@@ -10,8 +10,19 @@
 <meta property="og:description" content="Fresh Meta statics and videos every month, made with AI from your product photos. Done for you, or the same system installed in house.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://darkgravitylabs.com/">
+<meta property="og:image" content="https://darkgravitylabs.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%AA%90</text></svg>">
 <link rel="stylesheet" href="/assets/brand.css">
+<!-- the two fonts load at once, not after the stylesheet asks for them (one round trip earlier, and the
+     title no longer reflows when the font arrives) -->
+<link rel="preload" href="/assets/eb-garamond-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/eb-garamond-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the black-hole picture: the header shows it, and the footer's black hole (a screen tall, under the page) is what
+     Chrome counts as the Largest Contentful Paint -->
+<link rel="preload" href="/assets/dgl-hero.webp" as="image">
 <style>
 /* Homepage layout, "Paper" (Yannik 2026-11-28, built in https://ampcode.com/threads/T-01a2226c-2360-775e-9785-5fa7c5d9bc6b):
    a journal's title block, Plate I with the ads as numbered figures, one scroll scene that annotates an ad (the hook, the
@@ -122,6 +133,8 @@ main { padding-bottom: 96px; }
   .tl, .tlk { width: 100%; }
   .note { min-height: 46vh; }
 }
+/* the smallest phones (320 px): the email button was 4 px wider than the screen */
+@media (max-width: 359px) { .actions .cta { padding-left: 14px; padding-right: 14px; letter-spacing: 0.06em; } }
 @media (max-width: 600px) {
   .title h1 { font-size: 2.25em; }
   .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
@@ -172,7 +185,7 @@ addEventListener('DOMContentLoaded', () => {
 </section>
 <section class="wrap" aria-label="Ads">
 <div class="plate">
-<figure class="fig dgl-plate"><a class="tile video" href="https://work.darkgravitylabs.com/beef-stick-video-ad"><img src="/img/beef-stick-video-ad.webp" alt="Can&#x27;t face another protein bar?" width="540" height="960" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 1</span><i>Can&#x27;t face another protein bar?</i></figcaption></figure>
+<figure class="fig dgl-plate"><a class="tile video" href="https://work.darkgravitylabs.com/beef-stick-video-ad"><img src="/img/beef-stick-video-ad.webp" alt="Can&#x27;t face another protein bar?" width="540" height="960" fetchpriority="high"></a><figcaption><span class="dgl-fn">Fig. 1</span><i>Can&#x27;t face another protein bar?</i></figcaption></figure>
 <figure class="fig dgl-plate"><a class="tile" href="https://work.darkgravitylabs.com/dog-treat-ad"><img src="/img/dog-treat-ad.webp" alt="61% protein. Just 1% fat." width="540" height="960" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 2</span><i>61% protein. Just 1% fat.</i></figcaption></figure>
 <figure class="fig dgl-plate"><a class="tile video" href="https://work.darkgravitylabs.com/grip-sock-video-ad"><img src="/img/grip-sock-video-ad.webp" alt="Reformer regulars, meet non-slip knit." width="540" height="960" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 3</span><i>Reformer regulars, meet non-slip knit.</i></figcaption></figure>
 <figure class="fig dgl-plate"><a class="tile" href="https://work.darkgravitylabs.com/press-on-nails-ad"><img src="/img/press-on-nails-ad.webp" alt="Salon nails in minutes." width="540" height="960" decoding="async"></a><figcaption><span class="dgl-fn">Fig. 4</span><i>Salon nails in minutes.</i></figcaption></figure>

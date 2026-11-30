@@ -92,7 +92,8 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
-html { background: var(--ink-dark); }
+/* no text inflation when an iPhone turns to landscape */
+html { background: var(--ink-dark); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   font-family: var(--serif);
   font-size: 19px;
@@ -120,8 +121,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 /* Small capitals label: kickers, section numbers, captions' "Fig." */
 .dgl-eyebrow { font-variant-caps: all-small-caps; font-size: 1.02rem; letter-spacing: 0.12em; color: var(--accent); }
-/* A fleuron between sections, like an old book: <p class="dgl-orn" aria-hidden="true">❦</p> */
-.dgl-orn { text-align: center; color: var(--accent); font-size: 1.5rem; line-height: 1; margin: 46px auto 6px; user-select: none; }
 
 /* Buttons: ink rectangles with small caps, a gentle lift on hover; .ghost is the quieter second button */
 a.cta {

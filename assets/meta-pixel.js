@@ -89,6 +89,11 @@
     });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  // Meta's ~200 KB of script waits until the page and its pictures have loaded and the browser is idle, so it never
+  // competes with the ads for the network or the main thread (2026-11-30, site speed pass); it still loads on every visit.
+  function later() {
+    if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 3000 }); else setTimeout(start, 1);
+  }
+  if (document.readyState === "complete") later();
+  else addEventListener("load", later);
 })();

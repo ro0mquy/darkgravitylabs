@@ -6,6 +6,11 @@
    a copy: edit here, then run sync-brand (homepage) and build.py (work). Shared rules only; page layouts live in
    each site's own CSS, which reads only these variables. Every asset sits flat under /assets/.
    Font: EB Garamond 400 roman and italic, self-hosted subsets, SIL OFL 1.1 (OFL-EBGaramond.txt).
+   Type scale (Yannik 2026-12-04, "2a": bigger type, more line spacing, a floor for small text; built in
+   https://ampcode.com/threads/T-01a240d2-5796-76ea-adb8-e5334ffac0e2 after a friend found the small text hard to read):
+   Garamond's lowercase is short (x-height 0.40 em), so it is set larger than a sans would be. Four text sizes, used by
+   both sites instead of one-off sizes: --fs-small (captions, meta, fine print, footer; the floor, nothing smaller),
+   --fs-label (small capitals: kickers, buttons, nav, section labels), --fs-body, --fs-lede. Headings keep their own.
    Looks: "ivory" in light mode and "night" in dark mode, following the device (Yannik 2026-11-28: "ivory for light
    mode and we need a dark mode to match (eg based on night)"); <html data-v="ivory|night"> forces one. */
 @font-face {
@@ -29,7 +34,7 @@
   --surface: #efebe2;
   --fg: #1c1b19;
   --fg-soft: #2f2d29;
-  --muted: #6d675c;
+  --muted: #5c574e;
   --border: #d9d3c6;
   --hairline: rgba(28, 27, 25, 0.12);
   /* ember, burnt so it reads on paper: 5.6:1 on --bg */
@@ -42,6 +47,10 @@
   --ink-dark: #060708;
   --serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --mono: var(--serif);
+  --fs-small: 1.1rem;
+  --fs-label: 1.15rem;
+  --fs-body: 20px;
+  --fs-lede: 1.375rem;
   --display: var(--serif);
   /* spacing and shape: sharp corners, like a printed plate */
   --col: 680px;
@@ -60,7 +69,7 @@
   --surface: #16161a;
   --fg: #ece6da;
   --fg-soft: #d3ccbf;
-  --muted: #958d80;
+  --muted: #aaa294;
   --border: #2a2a2f;
   --hairline: rgba(236, 230, 218, 0.12);
   --accent: #f0a070;
@@ -76,7 +85,7 @@
     --surface: #16161a;
     --fg: #ece6da;
     --fg-soft: #d3ccbf;
-    --muted: #958d80;
+    --muted: #aaa294;
     --border: #2a2a2f;
     --hairline: rgba(236, 230, 218, 0.12);
     --accent: #f0a070;
@@ -87,7 +96,7 @@
   }
 }
 @media (max-width: 600px) {
-  :root { --pad: 20px; --top: 28px; --bar: 54px; --wide: calc(100vw - 40px); }
+  :root { --pad: 20px; --top: 28px; --bar: 54px; --wide: calc(100vw - 40px); --fs-body: 19px; --fs-lede: 1.25rem; }
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -96,8 +105,8 @@
 html { background: var(--ink-dark); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   font-family: var(--serif);
-  font-size: 19px;
-  line-height: 1.5;
+  font-size: var(--fs-body);
+  line-height: 1.6;
   font-variant-numeric: oldstyle-nums proportional-nums;
   font-kerning: normal;
   color: var(--fg-soft);
@@ -106,7 +115,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 main { display: block; background: var(--bg); }
-@media (max-width: 600px) { body { font-size: 18px; } }
 h1, h2, h3 { font-family: var(--serif); color: var(--fg); font-weight: 400; letter-spacing: -0.005em; line-height: 1.12; text-wrap: balance; }
 h1 { font-size: 2.2em; }
 h2 { font-size: 1.45em; }
@@ -120,7 +128,7 @@ a:hover { text-decoration-color: currentColor; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Small capitals label: kickers, section numbers, captions' "Fig." */
-.dgl-eyebrow { font-variant-caps: all-small-caps; font-size: 1.02rem; letter-spacing: 0.12em; color: var(--accent); }
+.dgl-eyebrow { font-variant-caps: all-small-caps; font-size: var(--fs-label); letter-spacing: 0.12em; color: var(--accent); }
 
 /* Buttons: ink rectangles with small caps, a gentle lift on hover; .ghost is the quieter second button */
 a.cta {
@@ -131,7 +139,7 @@ a.cta {
   background: var(--button-bg);
   color: var(--button-fg);
   font-variant-caps: all-small-caps;
-  font-size: 1.08rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   line-height: 1.3;
   text-decoration: none;
@@ -155,7 +163,7 @@ a.cta.ghost:hover { background: var(--ghost-hover); }
 .dgl-mark { display: none; }
 .dgl-wordmark { white-space: nowrap; font-variant-caps: all-small-caps; font-size: 1.22rem; letter-spacing: 0.16em; color: #f1ebdf; }
 .dgl-nav { display: flex; align-items: center; gap: 26px; }
-.dgl-nav a { white-space: nowrap; font-variant-caps: all-small-caps; font-size: 1.1rem; letter-spacing: 0.12em; color: rgba(241, 235, 223, 0.82); transition: color 0.2s; }
+.dgl-nav a { white-space: nowrap; font-variant-caps: all-small-caps; font-size: var(--fs-label); letter-spacing: 0.12em; color: rgba(241, 235, 223, 0.82); transition: color 0.2s; }
 .dgl-nav a:hover { color: #fff; }
 .dgl-nav a.dgl-nav-cta { color: var(--bar-cta-fg); border-bottom: 1px solid color-mix(in srgb, var(--bar-cta-fg) 45%, transparent); padding-bottom: 1px; }
 .dgl-nav a.dgl-nav-cta:hover { color: #ffc49e; border-bottom-color: currentColor; }
@@ -210,19 +218,19 @@ main { position: relative; z-index: 1; box-shadow: 0 22px 36px -18px rgba(0, 0, 
 .dgl-hole.bh-live { background-image: none; }
 .dgl-hole::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(rgba(6, 7, 8, 0.55), transparent 18%, transparent 82%, var(--ink-dark)); }
-.dgl-fig { max-width: var(--wide); margin: 0 auto; padding: 10px 0 0; font-style: italic; font-size: 1.06rem; color: #b3ab9d; }
+.dgl-fig { max-width: var(--wide); margin: 0 auto; padding: 10px 0 0; font-style: italic; font-size: var(--fs-small); color: #b3ab9d; }
 .dgl-fig .n { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: 0.08em; color: #f2a476; margin-right: 0.35em; }
 .dgl-fig .ht { display: none; }
 @media (hover: none) { .dgl-fig .hm { display: none; } .dgl-fig .ht { display: inline; } }
 .dgl-footer-row { max-width: var(--wide); margin: 18px auto 0; padding: 30px 0 0; display: flex; align-items: center; gap: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
 .dgl-bio-photo { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; filter: grayscale(0.2); }
 .dgl-bio-text { flex: 1; min-width: 0; }
-.dgl-bio-name { color: #f1ebdf; font-size: 1.1rem; line-height: 1.3; }
-.dgl-bio-desc { font-size: 1.06rem; color: #cfc8ba; line-height: 1.5; max-width: 66ch; }
-.dgl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; font-size: 1rem; }
+.dgl-bio-name { color: #f1ebdf; font-size: var(--fs-small); line-height: 1.3; }
+.dgl-bio-desc { font-size: var(--fs-small); color: #cfc8ba; line-height: 1.5; max-width: 66ch; }
+.dgl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; font-size: var(--fs-small); }
 .dgl-meta a { color: #d9d2c4; }
-.dgl-meta a.dgl-meta-cta { padding: 9px 16px 10px; background: #f1ebdf; color: #111; text-decoration: none; font-variant-caps: all-small-caps; letter-spacing: 0.1em; font-size: 1.05rem; }
-.dgl-legal { max-width: var(--wide); margin: 0 auto; padding: 14px 0 26px; font-size: 0.92rem; color: #948d80; font-variant-numeric: lining-nums; }
+.dgl-meta a.dgl-meta-cta { padding: 9px 16px 10px; background: #f1ebdf; color: #111; text-decoration: none; font-variant-caps: all-small-caps; letter-spacing: 0.1em; font-size: var(--fs-label); }
+.dgl-legal { max-width: var(--wide); margin: 0 auto; padding: 14px 0 26px; font-size: var(--fs-small); line-height: 1.5; color: #948d80; font-variant-numeric: lining-nums; }
 .dgl-legal a { color: #a49d90; }
 /* too short a screen for the footer to fit: it scrolls in normally */
 @media (max-height: 600px) { .dgl-footer { position: relative; } }
@@ -230,6 +238,7 @@ main { position: relative; z-index: 1; box-shadow: 0 22px 36px -18px rgba(0, 0, 
 @media (max-width: 600px) {
   .dgl-wordmark { font-size: 1rem; letter-spacing: 0.1em; }
   .dgl-nav { gap: 14px; }
+  /* the one exception to the --fs-small floor: on a phone the bar has no room for bigger links */
   .dgl-nav a { font-size: 0.98rem; letter-spacing: 0.06em; }
   .dgl-footer { --foot-rest: 380px; }
   /* on a phone the words span the whole bar, so the picture dims behind all of it */
